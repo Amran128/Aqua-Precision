@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AQUA PRECISION | Premium Infrastructure Systems</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(173, 198, 255, 0.3);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(173, 198, 255, 0.1);
+        }
+        .text-glow {
+            text-shadow: 0 0 15px rgba(173, 198, 255, 0.4);
+        }
+        .status-pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(75, 142, 255, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(75, 142, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(75, 142, 255, 0); }
+        }
+        .marquee {
+            display: flex;
+            overflow: hidden;
+            user-select: none;
+            gap: 4rem;
+        }
+        .marquee-content {
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-around;
+            gap: 4rem;
+            min-width: 100%;
+            animation: scroll 30s linear infinite;
+        }
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-100%); }
+        }
+        
+        /* New Cinematic Effects */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.21, 1.02, 0.73, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animated-border-card {
+            position: relative;
+            background: #10131a;
+            border-radius: 2rem;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .animated-border-card::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: -2px;
+            background: conic-gradient(from 0deg, transparent 20%, #adc6ff, transparent 40%, transparent 70%, #adc6ff, transparent 90%);
+            animation: rotate 4s linear infinite;
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .ambient-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(173, 198, 255, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+            filter: blur(80px);
+        }
+
+        .hero-parallax-bg {
+            transition: transform 0.1s ease-out;
+        }
+
+        .hotspot-pulse {
+            animation: hotspot-pulse 2s infinite;
+        }
+        @keyframes hotspot-pulse {
+            0% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(173, 198, 255, 0.7); }
+            100% { transform: scale(1.5); opacity: 0; box-shadow: 0 0 0 15px rgba(173, 198, 255, 0); }
+        }
+
+        .tooltip-custom {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+        }
+        .group:hover .tooltip-custom {
+            opacity: 1;
+            transform: scale(1);
+        }
+    </style>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#aac7ff",
+                    "surface-container": "#1d2026",
+                    "surface-dim": "#10131a",
+                    "on-background": "#e1e2eb",
+                    "primary": "#adc6ff",
+                    "primary-fixed-dim": "#adc6ff",
+                    "error-container": "#93000a",
+                    "on-secondary-container": "#002957",
+                    "inverse-surface": "#e1e2eb",
+                    "error": "#ffb4ab",
+                    "on-error": "#690005",
+                    "secondary": "#aac7ff",
+                    "background": "#10131a",
+                    "on-error-container": "#ffdad6",
+                    "primary-fixed": "#d8e2ff",
+                    "surface-container-high": "#272a31",
+                    "on-secondary-fixed-variant": "#00468d",
+                    "surface-container-highest": "#32353c",
+                    "on-primary-fixed": "#001a41",
+                    "on-primary-container": "#00285c",
+                    "surface-variant": "#32353c",
+                    "secondary-container": "#3e90ff",
+                    "on-primary": "#002e69",
+                    "on-tertiary-container": "#140094",
+                    "on-tertiary": "#1800a7",
+                    "on-primary-fixed-variant": "#004493",
+                    "outline-variant": "#414755",
+                    "inverse-on-surface": "#2e3037",
+                    "surface": "#10131a",
+                    "on-tertiary-fixed-variant": "#332dbc",
+                    "inverse-primary": "#005bc1",
+                    "tertiary-fixed": "#e2dfff",
+                    "surface-tint": "#adc6ff",
+                    "surface-container-low": "#191c22",
+                    "tertiary": "#c2c1ff",
+                    "tertiary-fixed-dim": "#c2c1ff",
+                    "on-secondary": "#003064",
+                    "surface-container-lowest": "#0b0e14",
+                    "on-surface": "#e1e2eb",
+                    "primary-container": "#4b8eff",
+                    "surface-bright": "#363940",
+                    "secondary-fixed": "#d6e3ff",
+                    "tertiary-container": "#8382ff",
+                    "on-tertiary-fixed": "#0c006b",
+                    "on-secondary-fixed": "#001b3e",
+                    "on-surface-variant": "#c1c6d7",
+                    "outline": "#8b90a0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "margin-mobile": "20px",
+                    "margin-desktop": "80px",
+                    "bento-gap": "16px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-caps": ["JetBrains Mono"],
+                    "display-lg": ["Sora"],
+                    "headline-md": ["Sora"],
+                    "display-lg-mobile": ["Sora"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "500"}],
+                    "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["44px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-lg">
+<!-- Ambient Background Elements -->
+<div class="ambient-glow" id="glow-1" style="top: 10%; left: -10%;"></div>
+<div class="ambient-glow" id="glow-2" style="top: 50%; right: -10%;"></div>
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/5 backdrop-blur-[40px] border-b border-white/10 shadow-[0_8px_32px_0_rgba(0,122,255,0.05)] flex justify-between items-center px-margin-desktop py-base max-w-full">
+<div class="font-display-lg text-headline-md tracking-tighter text-on-surface">AQUA_PRECISION</div>
+<div class="hidden md:flex items-center gap-10">
+<a class="font-label-caps text-label-caps text-primary font-bold border-b-2 border-primary pb-1" href="#">Services</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors" href="#">Technology</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors" href="#">Projects</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors" href="#">Emergency</a>
+</div>
+<button class="magnetic-cta bg-primary text-on-primary px-6 py-3 rounded-xl font-label-caps text-label-caps transition-all duration-300 hover:scale-102 hover:bg-white/10 border border-transparent hover:border-primary">Request Emergency Service</button>
+</nav>
+<!-- Fullscreen Hero -->
+<section class="relative h-screen flex items-center justify-center overflow-hidden" id="hero">
+<div class="absolute inset-0 z-0">
+<img class="hero-parallax-bg w-full h-full object-cover opacity-30 grayscale mix-blend-overlay scale-110" data-alt="A cinematic, high-definition close-up of flowing crystalline water passing through a series of polished chrome and geometric glass conduits." id="hero-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNN8eE4XYx0lhH5fkp1U77_W_HLneVkgmqybSthQy5slOJ0KIa31EI_X93A8AB4xGNn-PQizUVm9WMnATRVL7a1BfFoycftmCs6AQEEpN03PL43KXlkMC3UJTnZC9UofQYL_CP_74Pr2zKHexl1sL8v7ZQwnSUTlTOldFSAzfci9mRtT1rCadmeLBAiiKR-lNwOGWBFvLhbn4lzjOgC2zENtkLOvHPQsk_rcrHi4Gec_LXrCEsTtvqcZ8bp0Hw7amyby7TYwKkuTY"/>
+<div class="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background"></div>
+</div>
+<div class="relative z-10 text-center px-margin-mobile md:px-0 max-w-4xl reveal">
+<div class="inline-block px-4 py-1 mb-8 rounded-full border border-primary/30 bg-primary/10 font-label-caps text-label-caps text-primary">
+                Next-Gen Infrastructure Systems
+            </div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-glow mb-8 tracking-tighter">
+                Precision Engineering for Your Home's Infrastructure.
+            </h1>
+<div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+<button class="magnetic-cta bg-primary-container text-on-primary-container px-10 py-5 rounded-xl font-headline-md text-xl transition-all duration-300 shadow-[0_0_30px_rgba(75,142,255,0.3)]">
+                    Book Priority Service
+                </button>
+<button class="glass-card px-10 py-5 rounded-xl font-headline-md text-xl">
+                    View Systems
+                </button>
+</div>
+</div>
+<!-- Atmosphere Layer -->
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/5 blur-[120px] rounded-full pointer-events-none"></div>
+</section>
+<!-- Trusted By Marquee -->
+<section class="py-12 border-y border-outline-variant/30 bg-surface-container-lowest">
+<div class="marquee">
+<div class="marquee-content">
+<span class="font-display-lg text-2xl opacity-40 uppercase tracking-widest flex items-center gap-2"><span class="material-symbols-outlined">domain</span> LUXE_ESTATES</span>
+<span class="font-display-lg text-2xl opacity-40 uppercase tracking-widest flex items-center gap-2"><span class="material-symbols-outlined">apartment</span> VELOCITY_DEV</span>
+<span class="font-display-lg text-2xl opacity-40 uppercase tracking-widest flex items-center gap-2"><span class="material-symbols-outlined">foundation</span> APEX_LIVING</span>
+<span class="font-display-lg text-2xl opacity-40 uppercase tracking-widest flex items-center gap-2"><span class="material-symbols-outlined">villa</span> NOIR_RESIDENCES</span>
+<span class="font-display-lg text-2xl opacity-40 uppercase tracking-widest flex items-center gap-2"><span class="material-symbols-outlined">architecture</span> PRISM_HOMES</span>
+</div>
+<div class="marquee-content">
+<span class="font-display-lg text-2xl opacity-40 uppercase tracking-widest flex items-center gap-2"><span class="material-symbols-outlined">domain</span> LUXE_ESTATES</span>
+<span class="font-display-lg text-2xl opacity-40 uppercase tracking-widest flex items-center gap-2"><span class="material-symbols-outlined">apartment</span> VELOCITY_DEV</span>
+<span class="font-display-lg text-2xl opacity-40 uppercase tracking-widest flex items-center gap-2"><span class="material-symbols-outlined">foundation</span> APEX_LIVING</span>
+<span class="font-display-lg text-2xl opacity-40 uppercase tracking-widest flex items-center gap-2"><span class="material-symbols-outlined">villa</span> NOIR_RESIDENCES</span>
+<span class="font-display-lg text-2xl opacity-40 uppercase tracking-widest flex items-center gap-2"><span class="material-symbols-outlined">architecture</span> PRISM_HOMES</span>
+</div>
+</div>
+</section>
+<!-- Emergency Services Section -->
+<section class="py-20 px-margin-desktop reveal">
+<div class="animated-border-card p-0.5">
+<div class="bg-surface-dim p-12 rounded-[2rem] border-error/20 bg-error-container/5 relative overflow-hidden h-full">
+<div class="grid md:grid-cols-2 gap-12 items-center">
+<div>
+<div class="flex items-center gap-4 mb-6">
+<div class="w-4 h-4 rounded-full bg-primary status-pulse"></div>
+<span class="font-label-caps text-label-caps text-primary">LIVE: SYSTEM READY</span>
+</div>
+<h2 class="font-display-lg text-headline-md mb-4">Urgent System Failure?</h2>
+<p class="text-on-surface-variant max-w-md mb-8">
+                            Our rapid response units are orbiting your sector. Guaranteed intervention within 60 minutes for high-priority infrastructure emergencies.
+                        </p>
+<button class="magnetic-cta bg-error-container text-white px-8 py-4 rounded-xl font-label-caps tracking-widest hover:bg-error transition-colors">
+                            ACTIVATE EMERGENCY PROTOCOL
+                        </button>
+</div>
+<div class="relative flex justify-center">
+<div class="w-64 h-64 rounded-full border-[12px] border-error/10 flex items-center justify-center relative">
+<span class="material-symbols-outlined text-6xl text-error" data-weight="fill">emergency_home</span>
+<div class="absolute inset-0 border-t-[12px] border-error rounded-full animate-spin"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Bento Grid -->
+<section class="py-20 px-margin-desktop reveal">
+<div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+<div>
+<span class="font-label-caps text-label-caps text-primary uppercase">Core Competencies</span>
+<h2 class="font-display-lg text-headline-md mt-2">Precision Service Matrix</h2>
+</div>
+<div class="text-right text-on-surface-variant font-body-sm max-w-xs">
+                Leveraging 2026 smart-pipe technology and algorithmic leak detection.
+            </div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-bento-gap">
+<!-- Large Card -->
+<div class="md:col-span-8 glass-card p-8 rounded-xl flex flex-col justify-between group h-[400px] relative overflow-hidden">
+<div class="z-10">
+<span class="font-label-caps text-label-caps text-on-surface-variant">MOD_01</span>
+<h3 class="font-headline-md mt-4">Water Heater Evolution</h3>
+<p class="text-on-surface-variant mt-2 max-w-sm">Next-gen heat pump systems with 98% thermal efficiency and AI-cloud monitoring.</p>
+</div>
+<div class="z-10 mt-auto">
+<button class="flex items-center gap-2 text-primary font-label-caps text-label-caps group-hover:gap-4 transition-all">
+                        EXPLORE TECHNOLOGY <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<img class="absolute right-0 bottom-0 w-1/2 h-full object-cover opacity-20 grayscale group-hover:opacity-40 transition-opacity" data-alt="A highly detailed 3D digital render of a futuristic tankless water heater." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYYu6HBycDO65qU3Jv4D6EzOD0lLWzniv8Hg-iAD-7bZqhmQQm1I2wjq4VU6d6rBhcyjyDY5iTHJDogWwI4UdZo-pbdW8D8nb4lvyg1CyOZHIPE4X7GR_2EooX5RIKr0JTnsR3kpoffRTtV0q77fd-LjoqjlUY8XjC4O73XLfUm4EkVA-6E_q9cHJOe2GAeQrxA6yXxYKv50xaOqFN5SELlecBLPkooa9HV4yg24cXiRgkGaOF40d3CMkr7_K3jhtGPL0Oy9IwpIA"/>
+</div>
+<!-- Tall Card -->
+<div class="md:col-span-4 glass-card p-8 rounded-xl flex flex-col h-[400px] border-primary/20 bg-primary/5">
+<span class="font-label-caps text-label-caps text-primary">MOD_02</span>
+<span class="material-symbols-outlined text-5xl text-primary my-auto mx-auto" style="font-variation-settings: 'FILL' 1;">cleaning_services</span>
+<div class="mt-auto">
+<h3 class="font-headline-md">Hydro-Jet Scouring</h3>
+<p class="text-on-surface-variant text-body-sm mt-2">Ultra-high pressure precision drain restoration and ultrasonic cleaning.</p>
+</div>
+</div>
+<!-- Small Cards -->
+<div class="md:col-span-4 glass-card p-8 rounded-xl h-[300px] flex flex-col justify-between group">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">MOD_03</span>
+<h3 class="text-2xl font-bold mt-4">Leak Localization</h3>
+</div>
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors">radar</span>
+</div>
+<div class="md:col-span-4 glass-card p-8 rounded-xl h-[300px] flex flex-col justify-between group">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">MOD_04</span>
+<h3 class="text-2xl font-bold mt-4">Filtration Systems</h3>
+</div>
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors">water_do</span>
+</div>
+<div class="md:col-span-4 glass-card p-8 rounded-xl h-[300px] flex flex-col justify-between group">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">MOD_05</span>
+<h3 class="text-2xl font-bold mt-4">Sewer Forensics</h3>
+</div>
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors">biotech</span>
+</div>
+</div>
+</section>
+<!-- Interactive Illustration -->
+<section class="py-20 px-margin-desktop bg-surface-container-low reveal">
+<div class="grid md:grid-cols-2 gap-20 items-center">
+<div class="relative">
+<div class="w-full aspect-square glass-card rounded-full flex items-center justify-center relative overflow-visible">
+<!-- Central Icon -->
+<div class="absolute w-24 h-24 bg-primary rounded-full flex items-center justify-center shadow-[0_0_50px_rgba(173,198,255,0.5)] z-10">
+<span class="material-symbols-outlined text-4xl text-on-primary">hub</span>
+</div>
+<!-- Hotspot 1 -->
+<div class="absolute top-1/4 left-1/4 group cursor-pointer z-20">
+<div class="w-4 h-4 bg-primary rounded-full shadow-[0_0_15px_rgba(173,198,255,1)] relative">
+<div class="absolute inset-0 bg-primary rounded-full hotspot-pulse"></div>
+</div>
+<div class="tooltip-custom absolute top-6 -left-20 w-56 glass-card p-4 rounded-lg z-30 border-primary/40 bg-surface-container-high/90">
+<h4 class="font-bold text-primary mb-1">Acoustic Wave Analysis</h4>
+<p class="text-xs text-on-surface-variant">Sub-millimeter leak detection within flooring layers using sonic vibration sensors.</p>
+</div>
+</div>
+<!-- Hotspot 2 -->
+<div class="absolute bottom-1/4 right-1/4 group cursor-pointer z-20">
+<div class="w-4 h-4 bg-primary rounded-full shadow-[0_0_15px_rgba(173,198,255,1)] relative">
+<div class="absolute inset-0 bg-primary rounded-full hotspot-pulse"></div>
+</div>
+<div class="tooltip-custom absolute top-6 -left-20 w-56 glass-card p-4 rounded-lg z-30 border-primary/40 bg-surface-container-high/90">
+<h4 class="font-bold text-primary mb-1">Smart Master Valve Control</h4>
+<p class="text-xs text-on-surface-variant">Automatic shutoff activated within 0.5s of detection via the centralized AI core.</p>
+</div>
+</div>
+<!-- Decorative Rings -->
+<div class="absolute inset-0 border border-primary/10 rounded-full animate-[spin_20s_linear_infinite]"></div>
+<div class="absolute inset-10 border border-white/5 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
+</div>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-primary">INTELLIGENT MONITORING</span>
+<h2 class="font-display-lg text-headline-md mt-4 mb-6">Autonomous Protection</h2>
+<p class="text-on-surface-variant mb-8 leading-relaxed">
+                    Our ecosystem doesn't just fix leaks; it prevents them. Using acoustic wave analysis and pressure-drop algorithms, the Aqua Precision Hub monitors your home's pulse 24/7.
+                </p>
+<ul class="space-y-4">
+<li class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span>Micro-leak identification via AI analysis</span>
+</li>
+<li class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span>Remote master valve control via smartphone</span>
+</li>
+<li class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span>Real-time water quality and flow reporting</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Pricing & Packages -->
+<section class="py-20 px-margin-desktop reveal">
+<div class="text-center mb-16">
+<h2 class="font-display-lg text-headline-md">Service Subscriptions</h2>
+<p class="text-on-surface-variant mt-4">Premium maintenance for high-value properties.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-bento-gap">
+<!-- Standard -->
+<div class="glass-card p-10 rounded-[2rem] flex flex-col h-full hover:border-primary/40 transition-all">
+<span class="font-label-caps text-label-caps text-on-surface-variant">TIER_01</span>
+<h3 class="text-3xl font-bold mt-4">Standard</h3>
+<div class="mt-8 mb-10">
+<span class="text-5xl font-bold text-primary">$149</span>
+<span class="text-on-surface-variant">/month</span>
+</div>
+<ul class="space-y-4 mb-12 flex-grow">
+<li class="flex items-center gap-2 text-on-surface-variant"><span class="material-symbols-outlined text-sm">done</span> Annual Bio-Clean</li>
+<li class="flex items-center gap-2 text-on-surface-variant"><span class="material-symbols-outlined text-sm">done</span> Priority Scheduling</li>
+<li class="flex items-center gap-2 text-on-surface-variant"><span class="material-symbols-outlined text-sm">done</span> 15% Parts Discount</li>
+</ul>
+<button class="magnetic-cta w-full py-4 rounded-xl border border-outline hover:bg-white/5 transition-colors font-label-caps text-label-caps">SELECT PLAN</button>
+</div>
+<!-- Premium -->
+<div class="animated-border-card p-0.5">
+<div class="bg-surface-dim p-10 rounded-[2rem] flex flex-col h-full relative overflow-hidden">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest z-10">Most Requested</div>
+<span class="font-label-caps text-label-caps text-primary">TIER_02</span>
+<h3 class="text-3xl font-bold mt-4">Platinum</h3>
+<div class="mt-8 mb-10">
+<span class="text-5xl font-bold text-primary">$299</span>
+<span class="text-on-surface-variant">/month</span>
+</div>
+<ul class="space-y-4 mb-12 flex-grow">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">done</span> Bi-Annual Inspections</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">done</span> 2hr Rapid Response</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">done</span> Smart Hub Installation</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">done</span> Zero Dispatch Fees</li>
+</ul>
+<button class="magnetic-cta w-full py-4 rounded-xl bg-primary text-on-primary hover:scale-105 transition-all font-label-caps text-label-caps font-bold">SELECT PLAN</button>
+</div>
+</div>
+<!-- Elite -->
+<div class="glass-card p-10 rounded-[2rem] flex flex-col h-full hover:border-primary/40 transition-all">
+<span class="font-label-caps text-label-caps text-on-surface-variant">TIER_03</span>
+<h3 class="text-3xl font-bold mt-4">Enterprise</h3>
+<div class="mt-8 mb-10">
+<span class="text-5xl font-bold text-primary">$599</span>
+<span class="text-on-surface-variant">/month</span>
+</div>
+<ul class="space-y-4 mb-12 flex-grow">
+<li class="flex items-center gap-2 text-on-surface-variant"><span class="material-symbols-outlined text-sm">done</span> 24/7 Dedicated Tech</li>
+<li class="flex items-center gap-2 text-on-surface-variant"><span class="material-symbols-outlined text-sm">done</span> 30min Response</li>
+<li class="flex items-center gap-2 text-on-surface-variant"><span class="material-symbols-outlined text-sm">done</span> Full Parts Coverage</li>
+</ul>
+<button class="magnetic-cta w-full py-4 rounded-xl border border-outline hover:bg-white/5 transition-colors font-label-caps text-label-caps">SELECT PLAN</button>
+</div>
+</div>
+</section>
+<!-- Service Area Map -->
+<section class="py-20 reveal">
+<div class="px-margin-desktop mb-12">
+<span class="font-label-caps text-label-caps text-primary">OPERATIONAL DOMAIN</span>
+<h2 class="font-display-lg text-headline-md mt-4">Precision Network</h2>
+</div>
+<div class="w-full h-[600px] relative bg-surface-dim overflow-hidden">
+<img class="w-full h-full object-cover grayscale opacity-20 contrast-125 scale-110" data-alt="A dark-themed, stylized satellite-style map." id="map-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClusWhRnCOn24q5LilIrsYzybHJcrB8dbVozGJb6kv7aEcHYFLnw_NHJ8a-2f18iH0npIsBrjBWAGx1jyB4R9rPOoKaLNGPyJAmjxjgz4m1BJ4A3144UHrjiRFbMn5iDf4q2DVoUwemtHL86lbTE0YHNpyQpHEum3omt5JcFjCkCs2bTTaIw51uhF4DQLLAUqvIdy5VkXQxgPhNfatTgvD8D_4XH9B9fxJOjzoO251YBr_iZZpsTQLmZcSusLatRXZMrhMubqfpLo"/>
+<div class="absolute top-1/4 left-1/3 animate-bounce">
+<div class="w-6 h-6 bg-primary rounded-full shadow-[0_0_20px_#adc6ff]"></div>
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 glass-card px-3 py-1 rounded text-xs whitespace-nowrap">DOWNTOWN HUB</div>
+</div>
+<div class="absolute bottom-1/3 right-1/4 animate-bounce" style="animation-delay: 0.5s">
+<div class="w-6 h-6 bg-primary rounded-full shadow-[0_0_20px_#adc6ff]"></div>
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 glass-card px-3 py-1 rounded text-xs whitespace-nowrap">EASTERN DEPOT</div>
+</div>
+<div class="absolute bottom-10 left-margin-desktop glass-card p-6 rounded-xl max-w-sm">
+<h4 class="font-bold mb-2">Expansion Update</h4>
+<p class="text-sm text-on-surface-variant">Now serving the North Shore residential corridor with dedicated rapid-response vehicles.</p>
+</div>
+</div>
+</section>
+<!-- Contact CTA -->
+<section class="py-32 px-margin-desktop relative overflow-hidden reveal">
+<div class="absolute -top-40 -right-40 w-96 h-96 bg-primary/10 blur-[100px] rounded-full"></div>
+<div class="absolute -bottom-40 -left-40 w-96 h-96 bg-secondary/10 blur-[100px] rounded-full"></div>
+<div class="grid md:grid-cols-2 gap-20 relative z-10">
+<div>
+<h2 class="font-display-lg text-display-lg-mobile md:text-5xl mb-8 tracking-tighter">Ready to optimize your infrastructure?</h2>
+<p class="text-on-surface-variant text-xl mb-12 max-w-md">Our consultants are available 24/7 for technical scoping and priority scheduling.</p>
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 glass-card rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">call</span>
+</div>
+<div>
+<div class="text-xs text-on-surface-variant font-label-caps">SECURE LINE</div>
+<div class="text-xl font-bold">+1 (800) AQUA-911</div>
+</div>
+</div>
+</div>
+</div>
+<div class="glass-card p-10 rounded-[2rem]">
+<form class="space-y-6">
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant">IDENTIFIER</label>
+<input class="w-full bg-surface-container border-outline-variant focus:border-primary focus:ring-0 rounded-xl px-4 py-3" placeholder="Full Name" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant">CONTACT_VEC</label>
+<input class="w-full bg-surface-container border-outline-variant focus:border-primary focus:ring-0 rounded-xl px-4 py-3" placeholder="Email Address" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant">SERVICE_TYPE</label>
+<select class="w-full bg-surface-container border-outline-variant focus:border-primary focus:ring-0 rounded-xl px-4 py-3">
+<option>System Maintenance</option>
+<option>Emergency Intervention</option>
+<option>Infrastructure Audit</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant">PROTOCOL_NOTES</label>
+<textarea class="w-full bg-surface-container border-outline-variant focus:border-primary focus:ring-0 rounded-xl px-4 py-3" placeholder="Describe the system event..." rows="4"></textarea>
+</div>
+<button class="magnetic-cta w-full py-5 bg-primary text-on-primary rounded-xl font-bold text-lg hover:bg-white hover:text-black transition-all">REQUEST EMERGENCY SERVICE</button>
+</form>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full relative mt-auto bg-surface-dim border-t border-outline-variant grid grid-cols-1 md:grid-cols-4 gap-bento-gap px-margin-desktop py-20">
+<div>
+<div class="font-display-lg text-headline-md text-on-surface mb-6">AQUA_PRECISION</div>
+<p class="text-on-surface-variant text-body-sm max-w-xs">High-end residential plumbing and smart infrastructure engineering for the modern home.</p>
+</div>
+<div class="space-y-4">
+<h4 class="font-label-caps text-label-caps text-on-surface">SOLUTIONS</h4>
+<ul class="space-y-2">
+<li><a class="text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Residential</a></li>
+<li><a class="text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Commercial</a></li>
+<li><a class="text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Smart Systems</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="font-label-caps text-label-caps text-on-surface">SUPPORT</h4>
+<ul class="space-y-2">
+<li><a class="text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Emergency Support</a></li>
+<li><a class="text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Service Areas</a></li>
+<li><a class="text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Legal</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h4 class="font-label-caps text-label-caps text-on-surface">NETWORK STATUS</h4>
+<div class="flex items-center gap-3 glass-card px-4 py-2 rounded-full w-fit">
+<div class="w-2 h-2 bg-primary rounded-full status-pulse"></div>
+<span class="text-xs font-bold text-primary">All Systems Operational</span>
+</div>
+<div class="text-body-sm text-on-surface-variant">© 2026 AQUA PRECISION. ADVANCED INFRASTRUCTURE SYSTEMS.</div>
+</div>
+</footer>
+<script>
+        // Scroll Animations (IntersectionObserver)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // Magnetic Buttons Logic
+        const magneticButtons = document.querySelectorAll('.magnetic-cta');
+        magneticButtons.forEach(button => {
+            button.addEventListener('mousemove', (e) => {
+                const rect = button.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                button.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px) scale(1.05)`;
+            });
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'translate(0, 0) scale(1)';
+            });
+        });
+
+        // Hero Parallax & Floating Gradients
+        const heroImg = document.getElementById('hero-img');
+        const mapImg = document.getElementById('map-img');
+        const glow1 = document.getElementById('glow-1');
+        const glow2 = document.getElementById('glow-2');
+
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.pageYOffset;
+            
+            // Hero Parallax
+            if (heroImg) {
+                heroImg.style.transform = `translateY(${scrollPos * 0.3}px) scale(1.1)`;
+            }
+            
+            // Map Parallax
+            if (mapImg) {
+                const mapRect = mapImg.parentElement.getBoundingClientRect();
+                if (mapRect.top < window.innerHeight && mapRect.bottom > 0) {
+                    mapImg.style.transform = `translateY(${(mapRect.top - window.innerHeight) * 0.1}px) scale(1.1)`;
+                }
+            }
+
+            // Floating Background Glows
+            glow1.style.transform = `translate(${scrollPos * 0.05}px, ${scrollPos * 0.1}px)`;
+            glow2.style.transform = `translate(${-scrollPos * 0.08}px, ${-scrollPos * 0.05}px)`;
+        });
+
+        // Smooth Mouse Follow for Glows
+        document.addEventListener('mousemove', (e) => {
+            const xPercent = e.clientX / window.innerWidth;
+            const yPercent = e.clientY / window.innerHeight;
+            
+            glow1.style.left = `calc(${-10 + xPercent * 5}% )`;
+            glow2.style.right = `calc(${-10 + (1-xPercent) * 5}% )`;
+        });
+    </script>
+</body></html>
